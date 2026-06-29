@@ -1,0 +1,40 @@
+from adv_PPE_8 import PasswordChecker
+
+print("-"*140)
+print("Welcome to PASSWORD POLICY ENFORCER!!")
+print("-"*140)
+
+checker=PasswordChecker()
+
+while True:
+    password=input("Enter password: ")
+    username=input("Enter username(optional): ")
+    print()
+    if username:
+        valid,error=checker.check(password,username)
+    else:
+        valid,error=checker.check(password)
+
+    if valid:
+        print("YOUR PASSWORD IS VALID✅")
+        
+    else:
+        for err in error:
+            print(err)
+
+    print()
+    print("-"*80)
+    gen=input("Want me to generate password?(yes/no): ")
+    print()
+    if gen.lower()=="yes":
+        g_pass=checker.generate(12)
+        print(f"The Generated password: {g_pass}")
+    print()
+    print("-"*80)
+    val=input("Want to check another password?(yes/no): ")
+    if val.lower()=="no":
+        print("THANK YOU /n HAVE A NICE DAY!")
+        break
+        
+    
+
