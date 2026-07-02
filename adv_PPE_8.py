@@ -1,5 +1,6 @@
 
-import re  
+import re
+from password_strength import PasswordStats
 
 class PasswordChecker:
     def __init__(self):
@@ -55,6 +56,12 @@ class PasswordChecker:
                 return True
         return False
 
+    def p_stren(self,password):
+        stat=PasswordStats(password)
+        print(stat)
+        stren=stat.strength()
+        return stren
+
     def generate(self,length):
         import random
         upper="ABCDEFGHIJKLMNOPQRSTUVWXYZ"
@@ -70,7 +77,7 @@ class PasswordChecker:
         return "".join(password)
 
 if __name__=="__main__":
-    checker = PasswordChecker
+    checker = PasswordChecker()
     password1 = input("Enter password:  ")
     is_valid, errors1 = checker.check(password1)
     print(f"Password: {password1}")
@@ -79,4 +86,6 @@ if __name__=="__main__":
         print(f"  {error}")
 
     print(f"Generated password: {checker.generate(8)}")
+
+    print(f"Password strength(0-1): {checker.p_stren(password1)}")
 

@@ -22,6 +22,11 @@ while True:
         for err in error:
             print(err)
 
+    pst=checker.p_stren(password)
+    if pst>0.5:
+        print(f"Your Password strength is {pst} (STRONG)")
+    else:
+        print(f"Your Password strength is {pst} (WEAK)")
     print()
     print("-"*80)
     gen=input("Want me to generate password?(yes/no): ")
@@ -33,7 +38,7 @@ while True:
     print("-"*80)
     val=input("Want to check another password?(yes/no): ")
     if val.lower()=="no":
-        print("THANK YOU /n HAVE A NICE DAY!")
+        print("THANK YOU \nHAVE A NICE DAY!")
         break
         
     
