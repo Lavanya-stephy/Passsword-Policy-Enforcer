@@ -58,7 +58,6 @@ class PasswordChecker:
 
     def p_stren(self,password):
         stat=PasswordStats(password)
-        print(stat)
         stren=stat.strength()
         return stren
 
@@ -75,17 +74,3 @@ class PasswordChecker:
             password.append(random.choice(all))
 
         return "".join(password)
-
-if __name__=="__main__":
-    checker = PasswordChecker()
-    password1 = input("Enter password:  ")
-    is_valid, errors1 = checker.check(password1)
-    print(f"Password: {password1}")
-    print(f"Valid: {is_valid}")
-    for error in errors1:
-        print(f"  {error}")
-
-    print(f"Generated password: {checker.generate(8)}")
-
-    print(f"Password strength(0-1): {checker.p_stren(password1)}")
-

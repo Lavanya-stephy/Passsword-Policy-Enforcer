@@ -1,8 +1,8 @@
 from adv_PPE_8 import PasswordChecker
 
-print("-"*140)
+print("-"*130)
 print("Welcome to PASSWORD POLICY ENFORCER!!")
-print("-"*140)
+print("-"*130)
 
 checker=PasswordChecker()
 
